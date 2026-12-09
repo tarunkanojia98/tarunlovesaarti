@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarun &amp; Aarti — Two Souls, Seven Vows, One Forever</title>
+
+  <!-- Google Fonts: Playfair Display, Great Vibes, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#2a0812',
+            maroon: '#4a0e1f',
+            deepvelvet: '#19040a',
+            zari: '#d4af37',
+            zarilight: '#f3d58d',
+            zarideep: '#b38b22',
+            cream: '#fdf5e6',
+            blush: '#f4a7b9',
+            marigold: '#ff9f43',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       ROYAL INDIAN WEDDING THEME & BASE STYLES
+    ========================================= */
+    :root {
+      --velvet: #2a0812;
+      --maroon: #4a0e1f;
+      --deepvelvet: #19040a;
+      --zari: #d4af37;
+      --zarilight: #f3d58d;
+      --cream: #fdf5e6;
+      --blush: #f4a7b9;
+      --marigold: #ff9f43;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 15%, #4a0e1f 0%, #2a0812 48%, #19040a 100%);
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Custom Gold Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #19040a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.55), rgba(243, 213, 141, 0.45));
+      border-radius: 999px;
+    }
+
+    /* Full-Screen 60fps Canvas (Never blocks clicks) */
+    #wedding-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Slowly Rotating Background Mandala Watermarks */
+    .mandala-bg {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      color: var(--zari);
+      animation: rotateMandala 110s linear infinite;
+    }
+    .mandala-bg-reverse {
+      animation: rotateMandalaReverse 140s linear infinite;
+    }
+    @keyframes rotateMandala {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes rotateMandalaReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Royal Glass-Maroon Cards & Pills */
+    .royal-card {
+      background: linear-gradient(145deg, rgba(74, 14, 31, 0.62) 0%, rgba(25, 4, 10, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(253, 245, 230, 0.12);
+    }
+
+    .royal-pill {
+      background: rgba(34, 6, 15, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Animated Shimmering Gold Calligraphy Gradient */
+    .gold-shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #b38b22 0%,
+        #f3d58d 28%,
+        #fdf5e6 48%,
+        #d4af37 68%,
+        #b38b22 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 5.5s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(212, 175, 55, 0.38));
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .zari-glow {
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.42), 0 0 40px rgba(255, 159, 67, 0.18);
+    }
+
+    /* Subtle Shimmer Sweep on Letter & Finale Cards */
+    .shimmer-surface {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-surface::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(243, 213, 141, 0.08),
+        rgba(253, 245, 230, 0.14),
+        rgba(243, 213, 141, 0.08),
+        transparent
+      );
+      transform: rotate(24deg);
+      animation: sweepLight 8.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sweepLight {
+      0%, 58% { left: -65%; }
+      100% { left: 145%; }
+    }
+
+    /* =========================================
+       1. ROCK-SOLID OPENING ENVELOPE (z-index: 9999)
+    ========================================= */
+    #envelope-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(74, 14, 31, 0.97) 0%, rgba(25, 4, 10, 0.99) 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #envelope-curtain.opened-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(350px, 88vw);
+      height: 238px;
+      cursor: pointer;
+      pointer-events: auto;
+      animation: floatEnvelope 4s ease-in-out infinite;
+      perspective: 1100px;
+    }
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #5a1226 0%, #2a0812 100%);
+      border: 2px solid rgba(212, 175, 55, 0.7);
+      border-radius: 14px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(212, 175, 55, 0.22),
+        inset 0 0 0 5px rgba(212, 175, 55, 0.14);
+      overflow: hidden;
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 10px;
+      height: 82%;
+      background: linear-gradient(180deg, #fdf5e6 0%, #f5e2c4 100%);
+      border-radius: 8px;
+      border: 1.5px solid #b38b22;
+      transform: translateY(28%);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #2a0812;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .envelope-wrapper.is-opening .envelope-letter-peek {
+      transform: translateY(-48%);
+    }
+
+    .envelope-front-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-front-fold::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(84, 16, 36, 0.96) 50%, transparent 50.5%),
+        linear-gradient(225deg, rgba(70, 12, 29, 0.96) 50%, transparent 50.5%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+    .envelope-front-fold::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #420b1b 0%, #2a0812 100%);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #631329 0%, #3d0918 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
+      pointer-events: none;
+    }
+    .envelope-wrapper.is-opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 86px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .envelope-wrapper.is-opening .wax-seal-container {
+      transform: translate(-50%, -44%) scale(1.4);
+      opacity: 0;
+    }
+
+    .wax-seal-ring {
+      position: absolute;
+      inset: 0;
+      animation: rotateMandala 24s linear infinite;
+      pointer-events: none;
+    }
+
+    .wax-seal-core {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #f3d58d 0%, #d4af37 44%, #a67c18 100%);
+      box-shadow:
+        0 6px 22px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(243, 213, 141, 0.62),
+        inset 0 2px 6px rgba(253, 245, 230, 0.65);
+      border: 2px solid #fdf5e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.55); }
+      50% { box-shadow: 0 6px 28px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 159, 67, 0.8); }
+    }
+
+    /* =========================================
+       HERO & SCROLL REVEAL ANIMATIONS
+    ========================================= */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.site-revealed .hero-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .letter-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       SAAT PHERAS — 3D FLIP CARDS
+    ========================================= */
+    .flip-card {
+      perspective: 1200px;
+      height: 276px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.85s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flip-card-front {
+      background: linear-gradient(145deg, rgba(74, 14, 31, 0.76), rgba(25, 4, 10, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+    .flip-card-back {
+      background: linear-gradient(145deg, rgba(96, 18, 41, 0.94), rgba(34, 6, 15, 0.96));
+      border: 1px solid rgba(243, 213, 141, 0.75);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 26px rgba(212, 175, 55, 0.25);
+      transform: rotateY(180deg);
+    }
+
+    /* =========================================
+       GOLDEN TIMELINE THREAD
+    ========================================= */
+    .timeline-thread {
+      background: linear-gradient(180deg, transparent 0%, #d4af37 10%, #f3d58d 50%, #d4af37 90%, transparent 100%);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.58);
+    }
+
+    /* Finale Celebration Message Fade-in */
+    #finale-banner {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    #finale-banner.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="envelope-locked antialiased selection:bg-zari/30 selection:text-cream">
+
+  <!-- =========================================
+       SUBTLE ROTATING GOLDEN MANDALA WATERMARKS
+  ========================================= -->
+  <svg class="mandala-bg -top-40 -left-40 w-[440px] h-[440px] sm:w-[580px] sm:h-[580px]" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3" />
+    <circle cx="100" cy="100" r="74" stroke="currentColor" stroke-width="0.8" />
+    <circle cx="100" cy="100" r="52" stroke="currentColor" stroke-width="0.6" />
+    <circle cx="100" cy="100" r="28" stroke="currentColor" stroke-width="0.8" />
+    <g stroke="currentColor" stroke-width="0.7">
+      <path d="M100 8 C112 36 112 64 100 100 C88 64 88 36 100 8Z" />
+      <path d="M100 192 C112 164 112 136 100 100 C88 136 88 164 100 192Z" />
+      <path d="M8 100 C36 88 64 88 100 100 C64 112 36 112 8 100Z" />
+      <path d="M192 100 C164 88 136 88 100 100 C136 112 164 112 192 100Z" />
+      <path d="M35 35 C62 46 80 64 100 100 C64 80 46 62 35 35Z" />
+      <path d="M165 35 C154 62 136 80 100 100 C120 64 138 46 165 35Z" />
+      <path d="M35 165 C46 138 64 120 100 100 C80 136 62 154 35 165Z" />
+      <path d="M165 165 C138 154 120 136 100 100 C136 120 154 138 165 165Z" />
+    </g>
+  </svg>
+
+  <svg class="mandala-bg mandala-bg-reverse -bottom-44 -right-44 w-[460px] h-[460px] sm:w-[620px] sm:h-[620px]" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="94" stroke="currentColor" stroke-width="0.6" />
+    <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 4" />
+    <circle cx="100" cy="100" r="44" stroke="currentColor" stroke-width="0.8" />
+    <g stroke="currentColor" stroke-width="0.7">
+      <path d="M100 6 C114 38 114 68 100 100 C86 68 86 38 100 6Z" />
+      <path d="M100 194 C114 162 114 132 100 100 C86 132 86 162 100 194Z" />
+      <path d="M6 100 C38 86 68 86 100 100 C68 114 38 114 6 100Z" />
+      <path d="M194 100 C162 86 132 86 100 100 C132 114 162 114 194 100Z" />
+    </g>
+  </svg>
+
+  <!-- =========================================
+       FULL-SCREEN 60FPS INTERACTIVE CANVAS
+  ========================================= -->
+  <canvas id="wedding-canvas"></canvas>
+
+  <!-- =========================================
+       1. ROCK-SOLID ROYAL OPENING ENVELOPE
+  ========================================= -->
+  <div id="envelope-curtain" role="dialog" aria-modal="true" aria-label="Open your royal wedding keepsake">
+    <div class="text-center mb-8 px-4">
+      <p class="font-sans text-[11px] sm:text-xs tracking-[0.38em] uppercase text-zari/90 mb-2">
+        Shubh Vivah Keepsake
+      </p>
+      <h1 class="font-script text-4xl sm:text-5xl md:text-6xl text-cream zari-glow">
+        For Aarti, From Tarun
+      </h1>
+    </div>
+
+    <div id="envelope-trigger" class="envelope-wrapper" tabindex="0" role="button" aria-label="Tap the golden wax seal to open">
+      <div class="envelope-body">
+        <div class="envelope-letter-peek">
+          <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-zarideep">With All My Love</span>
+          <span class="font-script text-3xl text-maroon mt-1">Tarun &amp; Aarti</span>
+          <span class="font-display italic text-xs text-maroon/80 mt-0.5">Two Souls, Seven Vows, One Forever</span>
+        </div>
+        <div class="envelope-front-fold"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Golden Mandala Wax Seal with T ♥ A -->
+        <div id="wax-seal-btn" class="wax-seal-container">
+          <svg class="wax-seal-ring text-zarilight" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.85" />
+            <g stroke="currentColor" stroke-width="0.9" opacity="0.9">
+              <path d="M50 3 L53 12 L47 12 Z" fill="currentColor" />
+              <path d="M50 97 L53 88 L47 88 Z" fill="currentColor" />
+              <path d="M3 50 L12 53 L12 47 Z" fill="currentColor" />
+              <path d="M97 50 L88 53 L88 47 Z" fill="currentColor" />
+              <path d="M17 17 L24 21 L21 24 Z" fill="currentColor" />
+              <path d="M83 17 L76 21 L79 24 Z" fill="currentColor" />
+              <path d="M17 83 L24 79 L21 76 Z" fill="currentColor" />
+              <path d="M83 83 L76 79 L79 76 Z" fill="currentColor" />
+            </g>
+          </svg>
+          <div class="wax-seal-core">
+            <span class="font-display font-bold text-sm tracking-wider text-velvet flex items-center gap-0.5">
+              T<span class="text-maroon text-xs">♥</span>A
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="envelope-prompt" class="mt-8 font-sans text-xs sm:text-sm tracking-[0.26em] uppercase text-zarilight/90 animate-pulse cursor-pointer">
+      Tap the Royal Seal to Open
+    </p>
+  </div>
+
+  <!-- =========================================
+       MAIN CONTENT CONTAINER
+  ========================================= -->
+  <main class="relative z-10">
+
+    <!-- 2. CLEAN HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-20 pb-16 relative">
+      <div class="max-w-4xl mx-auto">
+        <div class="hero-stagger flex items-center justify-center gap-3 mb-4" style="transition-delay: 0.1s;">
+          <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-zari"></span>
+          <svg class="w-6 h-6 text-zari" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C13.5 6 16 8.5 20 10C16 11.5 13.5 14 12 18C10.5 14 8 11.5 4 10C8 8.5 10.5 6 12 2Z" />
+          </svg>
+          <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-zari"></span>
+        </div>
+
+        <p class="hero-stagger font-sans text-xs sm:text-sm tracking-[0.38em] uppercase text-zari/90 mb-4" style="transition-delay: 0.2s;">
+          A Royal Indian Wedding Keepsake
+        </p>
+
+        <h1 class="hero-stagger font-script text-6xl sm:text-8xl md:text-9xl gold-shimmer-text leading-tight py-2" style="transition-delay: 0.35s;">
+          Tarun &amp; Aarti
+        </h1>
+
+        <p class="hero-stagger font-display italic text-lg sm:text-xl md:text-2xl text-cream/90 mt-3" style="transition-delay: 0.5s;">
+          Two Souls, Seven Vows, One Forever
+        </p>
+
+        <!-- 3 Action Buttons -->
+        <div class="hero-stagger mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 0.65s;">
+          <a
+            href="#love-letter"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-zarideep via-zari to-zarilight text-velvet font-sans text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-[0_0_28px_rgba(212,175,55,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all"
+          >
+            Read My Letter
+          </a>
+          <button
+            id="hero-lantern-btn"
+            type="button"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-full royal-pill text-zarilight hover:bg-zari/15 hover:text-cream font-sans text-xs sm:text-sm font-medium tracking-widest uppercase hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+          >
+            Release a Wish Lantern
+          </button>
+          <button
+            id="hero-celebrate-btn"
+            type="button"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-full royal-pill text-blush border border-blush/40 hover:bg-blush/15 hover:text-cream font-sans text-xs sm:text-sm font-medium tracking-widest uppercase hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+          >
+            Celebrate Us
+          </button>
+        </div>
+
+        <p class="hero-stagger mt-6 font-sans text-[11px] tracking-[0.2em] uppercase text-cream/50" style="transition-delay: 0.8s;">
+          Tip: Double-click anywhere for celebratory fireworks
+        </p>
+      </div>
+    </section>
+
+    <!-- Ornamental Gold Filigree Divider -->
+    <div class="flex items-center justify-center px-6 opacity-80" aria-hidden="true">
+      <div class="h-[1px] w-24 sm:w-44 bg-gradient-to-r from-transparent via-zari/70 to-transparent"></div>
+      <svg class="w-8 h-8 mx-3 text-zari" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+      </svg>
+      <div class="h-[1px] w-24 sm:w-44 bg-gradient-to-r from-transparent via-zari/70 to-transparent"></div>
+    </div>
+
+    <!-- 3. ANIMATED LOVE LETTER FROM TARUN TO AARTI -->
+    <section id="love-letter" class="py-20 sm:py-28 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="royal-card shimmer-surface rounded-3xl p-8 sm:p-12 md:p-16 relative reveal-on-scroll">
+          <!-- Gold Corner Filigree -->
+          <svg class="absolute top-4 left-4 w-10 h-10 text-zari/70 pointer-events-none" viewBox="0 0 40 40" fill="none">
+            <path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 30V12C8 9.79 9.79 8 12 8H30" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+            <circle cx="8" cy="8" r="2" fill="currentColor" />
+          </svg>
+          <svg class="absolute top-4 right-4 w-10 h-10 text-zari/70 pointer-events-none rotate-90" viewBox="0 0 40 40" fill="none">
+            <path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 30V12C8 9.79 9.79 8 12 8H30" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+            <circle cx="8" cy="8" r="2" fill="currentColor" />
+          </svg>
+          <svg class="absolute bottom-4 left-4 w-10 h-10 text-zari/70 pointer-events-none -rotate-90" viewBox="0 0 40 40" fill="none">
+            <path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 30V12C8 9.79 9.79 8 12 8H30" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+            <circle cx="8" cy="8" r="2" fill="currentColor" />
+          </svg>
+          <svg class="absolute bottom-4 right-4 w-10 h-10 text-zari/70 pointer-events-none rotate-180" viewBox="0 0 40 40" fill="none">
+            <path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 30V12C8 9.79 9.79 8 12 8H30" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+            <circle cx="8" cy="8" r="2" fill="currentColor" />
+          </svg>
+
+          <div class="text-center mb-10">
+            <p class="font-sans text-xs tracking-[0.34em] uppercase text-zari/85 mb-2">From My Heart to Yours</p>
+            <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-blush zari-glow">A Letter for My Bride</h2>
+          </div>
+
+          <div id="letter-body" class="space-y-5 font-display text-lg sm:text-xl leading-relaxed text-cream/95">
+            <p class="letter-line italic text-zarilight">
+              My Dearest Aarti,
+            </p>
+            <p class="letter-line">
+              As we step closer to our wedding day, my heart is overflowing with gratitude that out of all the stories in this world, destiny wrote ours together. Every time I imagine you walking toward the mandap, radiant and smiling, I am reminded of how truly blessed I am to call you my future wife.
+            </p>
+            <p class="letter-line">
+              When we take our seven sacred steps around the fire, I am not just making traditional vows&mdash;I am promising you my patience, my laughter, my unwavering support, and a home where you are always cherished, heard, and adored.
+            </p>
+            <p class="letter-line italic text-blush/95">
+              Thank you for bringing warmth, grace, and endless joy into my life. I cannot wait to begin our forever&mdash;one chai morning, one celebration, and one beautiful memory at a time.
+            </p>
+            <div class="letter-line pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-zari/25">
+              <div>
+                <p class="font-display italic text-cream/80 text-base sm:text-lg">Forever yours,</p>
+                <p class="font-script text-4xl sm:text-5xl text-zarilight mt-1">Tarun</p>
+              </div>
+              <button
+                id="replay-letter-btn"
+                type="button"
+                class="self-start sm:self-end royal-pill rounded-full px-5 py-2.5 font-sans text-[11px] tracking-widest uppercase text-zarilight hover:text-cream hover:border-zarilight transition-all cursor-pointer"
+              >
+                Replay Letter
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ornamental Gold Filigree Divider -->
+    <div class="flex items-center justify-center px-6 opacity-80" aria-hidden="true">
+      <div class="h-[1px] w-24 sm:w-44 bg-gradient-to-r from-transparent via-zari/70 to-transparent"></div>
+      <svg class="w-8 h-8 mx-3 text-zari" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+      </svg>
+      <div class="h-[1px] w-24 sm:w-44 bg-gradient-to-r from-transparent via-zari/70 to-transparent"></div>
+    </div>
+
+    <!-- 4. THE SAAT PHERAS (7 SACRED VOWS) — 3D FLIP CARDS -->
+    <section id="saat-pheras" class="py-20 sm:py-28 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal-on-scroll">
+          <p class="font-sans text-xs tracking-[0.35em] uppercase text-zari/85 mb-2">Seven Steps Around the Sacred Fire</p>
+          <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-cream zari-glow">The Saat Pheras</h2>
+          <p class="font-display italic text-lg sm:text-xl text-blush/90 mt-3">
+            Hover or tap each sacred vow to read my personal promise to you
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Phera 1 -->
+          <div class="flip-card reveal-on-scroll" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zari/90 mb-3">Phera I</span>
+                <div class="w-12 h-12 rounded-full bg-zari/10 border border-zari/40 flex items-center justify-center mb-4 text-zarilight">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 3C14 8 18 10 18 14A6 6 0 1 1 6 14C6 10 10 8 12 3Z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-cream">Nourishment &amp; Care</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zari mb-2">First Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  I promise to always care for your well-being, share every meal with gratitude, and ensure our home overflows with warmth and comfort.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phera 2 -->
+          <div class="flip-card reveal-on-scroll" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zari/90 mb-3">Phera II</span>
+                <div class="w-12 h-12 rounded-full bg-blush/10 border border-blush/40 flex items-center justify-center mb-4 text-blush">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2L14.5 9L22 12L14.5 15L12 22L9.5 15L2 12L9.5 9L12 2Z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-cream">Strength Together</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zari mb-2">Second Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  I promise to stand beside you in every storm and every sunshine, being your calm anchor and your strongest shield whenever life feels heavy.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phera 3 -->
+          <div class="flip-card reveal-on-scroll" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zari/90 mb-3">Phera III</span>
+                <div class="w-12 h-12 rounded-full bg-zari/10 border border-zari/40 flex items-center justify-center mb-4 text-zarilight">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v10M7 12h10" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-cream">Prosperity &amp; Dreams</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zari mb-2">Third Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  I promise to champion your ambitions as fiercely as my own, building a life of abundance, purpose, and shared dreams come true.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phera 4 -->
+          <div class="flip-card reveal-on-scroll" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zari/90 mb-3">Phera IV</span>
+                <div class="w-12 h-12 rounded-full bg-blush/10 border border-blush/40 flex items-center justify-center mb-4 text-blush">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 11L12 3l9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-cream">Family &amp; Harmony</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zari mb-2">Fourth Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  I promise to honor and love your family as my own, weaving both our worlds together with respect, kindness, and deep harmony.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phera 5 -->
+          <div class="flip-card reveal-on-scroll" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zari/90 mb-3">Phera V</span>
+                <div class="w-12 h-12 rounded-full bg-zari/10 border border-zari/40 flex items-center justify-center mb-4 text-zarilight">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-cream">Joy &amp; Blessings</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zari mb-2">Fifth Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  I promise to fill our days with laughter, celebrate every little milestone, and count every single day with you as my greatest blessing.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phera 6 -->
+          <div class="flip-card reveal-on-scroll" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zari/90 mb-3">Phera VI</span>
+                <div class="w-12 h-12 rounded-full bg-blush/10 border border-blush/40 flex items-center justify-center mb-4 text-blush">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-cream">Health &amp; Peace</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zari mb-2">Sixth Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  I promise to protect your peace, listen with an open heart, and walk gently with you through every season of life in health and grace.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phera 7 -->
+          <div class="flip-card reveal-on-scroll sm:col-span-2 lg:col-span-1 lg:col-start-2" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-card-front border-zari/60">
+                <span class="font-sans text-xs tracking-[0.28em] uppercase text-zarilight mb-3">Phera VII</span>
+                <div class="w-12 h-12 rounded-full bg-marigold/15 border border-zarilight/60 flex items-center justify-center mb-4 text-zarilight">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18.18 8c5.1 0 5.1 8 0 8-5.1 0-7.14-8-12.74-8-4.58 0-4.58 8 0 8 5.6 0 7.64-8 12.74-8z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-zarilight">Eternal Friendship</h3>
+                <span class="font-sans text-[10px] tracking-[0.24em] uppercase text-blush/80 mt-4">Tap to Reveal Vow</span>
+              </div>
+              <div class="flip-card-back">
+                <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-zarilight mb-2">Seventh Vow</span>
+                <p class="font-display text-base sm:text-lg text-cream/95 leading-relaxed">
+                  Above all, I promise to be your best friend for eternity&mdash;choosing you, loving you, and holding your hand across this lifetime and every one to come.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ornamental Gold Filigree Divider -->
+    <div class="flex items-center justify-center px-6 opacity-80" aria-hidden="true">
+      <div class="h-[1px] w-24 sm:w-44 bg-gradient-to-r from-transparent via-zari/70 to-transparent"></div>
+      <svg class="w-8 h-8 mx-3 text-zari" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+      </svg>
+      <div class="h-[1px] w-24 sm:w-44 bg-gradient-to-r from-transparent via-zari/70 to-transparent"></div>
+    </div>
+
+    <!-- 5. OUR STORY TIMELINE (5 Exact Milestones) -->
+    <section id="our-story" class="py-20 sm:py-28 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16 reveal-on-scroll">
+          <p class="font-sans text-xs tracking-[0.35em] uppercase text-zari/85 mb-2">Moments That Made Us</p>
+          <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-cream zari-glow">Our Story</h2>
+        </div>
+
+        <div class="relative">
+          <!-- Vertical Glowing Golden Line -->
+          <div class="timeline-thread absolute left-5 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 rounded-full"></div>
+
+          <div class="space-y-12 sm:space-y-16">
+            <!-- Milestone 1: 21 April -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center reveal-on-scroll">
+              <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
+                <div class="royal-card rounded-2xl p-6 sm:p-7">
+                  <span class="font-sans text-xs tracking-[0.26em] uppercase text-zari">21 April</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-zarilight mt-1">Met for the First Time</h3>
+                  <p class="font-display text-base sm:text-lg text-cream/90 mt-2 leading-relaxed">
+                    The day our paths crossed and my world quietly changed forever.
+                  </p>
+                </div>
+              </div>
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-7 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full bg-zarilight ring-4 ring-zari/25 shadow-[0_0_18px_#f3d58d]"></div>
+              <div class="hidden md:block md:w-1/2"></div>
+            </div>
+
+            <!-- Milestone 2: 28 April -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center reveal-on-scroll">
+              <div class="hidden md:block md:w-1/2"></div>
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-7 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full bg-blush ring-4 ring-blush/25 shadow-[0_0_18px_#f4a7b9]"></div>
+              <div class="md:w-1/2 md:pl-12 pl-14">
+                <div class="royal-card rounded-2xl p-6 sm:p-7">
+                  <span class="font-sans text-xs tracking-[0.26em] uppercase text-blush">28 April</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-zarilight mt-1">First &ldquo;I Love You&rdquo;</h3>
+                  <p class="font-display text-base sm:text-lg text-cream/90 mt-2 leading-relaxed">
+                    Just a week later, when my heart already knew what it took only three words to say.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone 3: 19 July -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center reveal-on-scroll">
+              <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
+                <div class="royal-card rounded-2xl p-6 sm:p-7 border-zari/55">
+                  <span class="font-sans text-xs tracking-[0.26em] uppercase text-marigold">19 July</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-zarilight mt-1">Our Roka</h3>
+                  <p class="font-display text-base sm:text-lg text-cream/90 mt-2 leading-relaxed">
+                    Two hearts, two families, one sacred promise&mdash;the day you officially became mine.
+                  </p>
+                </div>
+              </div>
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-7 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full bg-marigold ring-4 ring-marigold/30 shadow-[0_0_22px_#ff9f43]"></div>
+              <div class="hidden md:block md:w-1/2"></div>
+            </div>
+
+            <!-- Milestone 4: 4 August -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center reveal-on-scroll">
+              <div class="hidden md:block md:w-1/2"></div>
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-7 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full bg-zarilight ring-4 ring-zari/25 shadow-[0_0_18px_#f3d58d]"></div>
+              <div class="md:w-1/2 md:pl-12 pl-14">
+                <div class="royal-card rounded-2xl p-6 sm:p-7">
+                  <span class="font-sans text-xs tracking-[0.26em] uppercase text-zari">4 August</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-zarilight mt-1">First Outing</h3>
+                  <p class="font-display text-base sm:text-lg text-cream/90 mt-2 leading-relaxed">
+                    Our first date out together, filled with laughter, stolen glances, and the first of a lifetime of memories.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Milestone 5: Coming Soon — Our Wedding (Glowing Finale) -->
+            <div class="relative flex flex-col md:flex-row items-start md:items-center reveal-on-scroll">
+              <div class="md:w-1/2 md:pr-12 pl-14 md:pl-0 md:text-right">
+                <div class="royal-card shimmer-surface rounded-2xl p-6 sm:p-7 border-zarilight/65 shadow-[0_0_32px_rgba(212,175,55,0.22)]">
+                  <span class="font-sans text-xs tracking-[0.26em] uppercase text-zarilight">Coming Soon</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold gold-shimmer-text mt-1">Our Wedding</h3>
+                  <p class="font-display text-base sm:text-lg text-cream/95 mt-2 leading-relaxed">
+                    The date is yet to be revealed, but our forever is already written in the stars&mdash;seven sacred vows, a lifetime of love, and our grandest chapter yet.
+                  </p>
+                </div>
+              </div>
+              <!-- Pulsing Golden Halo Node -->
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-7 md:top-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                <span class="absolute w-9 h-9 rounded-full bg-zarilight/35 animate-ping"></span>
+                <span class="relative w-5 h-5 rounded-full bg-gradient-to-br from-cream via-zarilight to-marigold ring-4 ring-zari/45 shadow-[0_0_26px_#f3d58d]"></span>
+              </div>
+              <div class="hidden md:block md:w-1/2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE DIYA / SKY LANTERN & CELEBRATE US FINALE -->
+    <section id="wish-section" class="py-20 sm:py-28 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center">
+        <div class="royal-card shimmer-surface rounded-3xl p-8 sm:p-12 reveal-on-scroll">
+          <!-- Glowing Diya Icon -->
+          <div class="flex justify-center mb-4">
+            <svg class="w-12 h-12 text-zarilight drop-shadow-[0_0_14px_rgba(255,159,67,0.75)]" viewBox="0 0 48 48" fill="none">
+              <path d="M24 6C26.5 11.5 29 15 29 18.5C29 21.5 26.8 24 24 24C21.2 24 19 21.5 19 18.5C19 15 21.5 11.5 24 6Z" fill="#ff9f43" />
+              <path d="M24 12C25.3 15 26.5 17 26.5 19C26.5 20.5 25.4 21.8 24 21.8C22.6 21.8 21.5 20.5 21.5 19C21.5 17 22.7 15 24 12Z" fill="#fdf5e6" />
+              <path d="M8 27C10 34 16 38 24 38C32 38 38 34 40 27C35 29 29.5 30 24 30C18.5 30 13 29 8 27Z" fill="currentColor" />
+            </svg>
+          </div>
+
+          <p class="font-sans text-xs tracking-[0.34em] uppercase text-zari/85 mb-2">Light Up Our Sky</p>
+          <h2 class="font-script text-5xl sm:text-6xl text-cream zari-glow mb-4">Make a Wish for Us</h2>
+          <p class="font-display italic text-lg sm:text-xl text-cream/85 mb-8">
+            Aarti, write a wish for our future together and release a glowing lantern into the night sky, or celebrate us with a golden firework finale.
+          </p>
+
+          <div class="space-y-4">
+            <input
+              id="wish-input"
+              type="text"
+              maxlength="70"
+              placeholder="e.g., May our home always shine with love, laughter &amp; peace..."
+              class="w-full rounded-2xl bg-deepvelvet/80 border border-zari/40 px-5 py-3.5 text-cream placeholder-cream/45 font-display text-base sm:text-lg focus:outline-none focus:border-zarilight focus:ring-2 focus:ring-zari/25 transition-all"
+            />
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <button
+                id="release-lantern-btn"
+                type="button"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-zarideep via-zari to-zarilight text-velvet font-sans text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-[0_0_26px_rgba(212,175,55,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+              >
+                Release Wish Lantern
+              </button>
+
+              <button
+                id="celebrate-us-btn"
+                type="button"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full royal-pill text-zarilight border border-zari/55 hover:bg-zari/15 hover:text-cream font-sans text-xs sm:text-sm font-medium tracking-widest uppercase hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
+              >
+                Celebrate Us
+              </button>
+            </div>
+          </div>
+
+          <p id="lantern-status" class="mt-6 font-display italic text-lg text-zarilight min-h-[1.75rem]"></p>
+
+          <!-- Glowing Finale Message -->
+          <div id="finale-banner" class="mt-4 pt-4 border-t border-zari/20">
+            <p class="font-script text-3xl sm:text-4xl gold-shimmer-text">
+              Forever Yours, Tarun ♥ Aarti
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 text-center px-4 border-t border-zari/15">
+      <p class="font-script text-4xl text-zarilight zari-glow">Tarun &amp; Aarti</p>
+      <p class="font-sans text-[11px] tracking-[0.28em] uppercase text-cream/55 mt-2">
+        Two Souls, Seven Vows, One Forever
+      </p>
+    </footer>
+  </main>
+
+  <!-- =========================================
+       JAVASCRIPT: 60FPS CANVAS & INTERACTIONS
+  ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      /* =========================================
+         1. 60FPS INTERACTIVE WEDDING CANVAS
+      ========================================= */
+      var canvas = byId('wedding-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      var width = window.innerWidth;
+      var height = window.innerHeight;
+
+      var stars = [];
+      var bokehOrbs = [];
+      var petals = [];
+      var trailParticles = [];
+      var lanterns = [];
+      var fireworkParticles = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        if (canvas) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+      }
+
+      function initCanvasScene() {
+        resizeCanvas();
+        stars.length = 0;
+        bokehOrbs.length = 0;
+        petals.length = 0;
+
+        var starCount = Math.min(120, Math.floor((width * height) / 12000));
+        for (var i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.4 + 0.4,
+            speed: Math.random() * 0.018 + 0.005,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        for (var j = 0; j < 14; j++) {
+          bokehOrbs.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 70 + 30,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: (Math.random() - 0.5) * 0.16,
+            color: j % 2 === 0 ? 'rgba(243, 213, 141, 0.06)' : 'rgba(255, 159, 67, 0.055)'
+          });
+        }
+
+        var petalCount = Math.min(30, Math.floor(width / 46));
+        for (var k = 0; k < petalCount; k++) {
+          var isMarigold = k % 2 === 0;
+          petals.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 7 + 4.5,
+            speedY: Math.random() * 0.65 + 0.35,
+            speedX: Math.random() * 0.4 - 0.2,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.022,
+            swayPhase: Math.random() * Math.PI * 2,
+            opacity: Math.random() * 0.48 + 0.25,
+            color: isMarigold ? '#ff9f43' : '#f4a7b9'
+          });
+        }
+      }
+
+      function drawMiniHeart(x, y, size, color, alpha) {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.3);
+        ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.3, 0, -size * 0.45);
+        ctx.bezierCurveTo(size * 0.5, -size * 1.3, size, -size * 0.5, 0, size * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      var lastTrailTime = 0;
+      function spawnTrail(x, y) {
+        var now = performance.now();
+        if (now - lastTrailTime < 22) return;
+        lastTrailTime = now;
+
+        var isHeart = Math.random() < 0.28;
+        trailParticles.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: -Math.random() * 0.9 - 0.2,
+          size: isHeart ? Math.random() * 5 + 4 : Math.random() * 2.3 + 1,
+          alpha: 0.92,
+          decay: isHeart ? 0.016 : 0.025,
+          isHeart: isHeart,
+          color: isHeart ? '#f4a7b9' : '#f3d58d'
+        });
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', function (e) {
+        spawnTrail(e.clientX, e.clientY);
+      });
+      window.addEventListener(
+        'touchmove',
+        function (e) {
+          if (e.touches && e.touches[0]) {
+            spawnTrail(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+
+      function burstGoldenRose(cx, cy, count) {
+        var n = count || 48;
+        var colors = ['#f3d58d', '#d4af37', '#f4a7b9', '#ff9f43', '#fdf5e6'];
+        for (var i = 0; i < n; i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = Math.random() * 5 + 1.5;
+          fireworkParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: Math.random() * 3 + 1.2,
+            alpha: 1,
+            decay: Math.random() * 0.017 + 0.011,
+            color: colors[i % colors.length],
+            gravity: 0.032
+          });
+        }
+      }
+
+      function triggerHeartFireworkAt(cx, cy) {
+        var particleCount = 64;
+        var palette = ['#f3d58d', '#d4af37', '#f4a7b9', '#ff9f43', '#fdf5e6'];
+        for (var i = 0; i < particleCount; i++) {
+          var t = (i / particleCount) * Math.PI * 2;
+          var hx = 16 * Math.pow(Math.sin(t), 3);
+          var hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          var speedScale = 0.21 + Math.random() * 0.06;
+
+          fireworkParticles.push({
+            x: cx,
+            y: cy,
+            vx: hx * speedScale,
+            vy: hy * speedScale,
+            size: Math.random() * 2.6 + 1.4,
+            alpha: 1,
+            decay: Math.random() * 0.011 + 0.008,
+            color: palette[i % palette.length],
+            gravity: 0.024
+          });
+        }
+      }
+
+      function triggerGrandFireworks() {
+        for (var b = 0; b < 4; b++) {
+          (function (index) {
+            setTimeout(function () {
+              var cx = width * (0.2 + Math.random() * 0.6);
+              var cy = height * (0.18 + Math.random() * 0.34);
+              if (index % 2 === 0) triggerHeartFireworkAt(cx, cy);
+              else burstGoldenRose(cx, cy, 60);
+            }, index * 380);
+          })(b);
+        }
+      }
+
+      window.addEventListener('dblclick', function (e) {
+        triggerHeartFireworkAt(e.clientX, e.clientY);
+        burstGoldenRose(e.clientX, e.clientY, 26);
+      });
+
+      function releaseSkyLantern(wishText) {
+        var startX = width * (0.2 + Math.random() * 0.6);
+        lanterns.push({
+          x: startX,
+          y: height + 40,
+          vy: -(Math.random() * 0.7 + 0.85),
+          swayPhase: Math.random() * Math.PI * 2,
+          swayAmp: Math.random() * 0.6 + 0.4,
+          scale: Math.random() * 0.35 + 0.85,
+          wish: wishText
+        });
+      }
+
+      function animateCanvas() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Bokeh Orbs
+        for (var i = 0; i < bokehOrbs.length; i++) {
+          var b = bokehOrbs[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          if (b.x < -b.r) b.x = width + b.r;
+          if (b.x > width + b.r) b.x = -b.r;
+          if (b.y < -b.r) b.y = height + b.r;
+          if (b.y > height + b.r) b.y = -b.r;
+
+          var grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          grad.addColorStop(0, b.color);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Twinkling Stars
+        for (var sIdx = 0; sIdx < stars.length; sIdx++) {
+          var s = stars[sIdx];
+          s.phase += s.speed;
+          var a = 0.22 + ((Math.sin(s.phase) + 1) / 2) * 0.78;
+          ctx.fillStyle = 'rgba(253, 245, 230, ' + a.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. Drifting Rose & Marigold Petals
+        for (var pIdx = 0; pIdx < petals.length; pIdx++) {
+          var p = petals[pIdx];
+          p.swayPhase += 0.015;
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.swayPhase) * 0.38;
+          p.angle += p.spin;
+
+          if (p.y > height + 20) {
+            p.y = -20;
+            p.x = Math.random() * width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 4. Floating Sky Lanterns
+        for (var lIdx = lanterns.length - 1; lIdx >= 0; lIdx--) {
+          var l = lanterns[lIdx];
+          l.swayPhase += 0.02;
+          l.y += l.vy;
+          l.x += Math.sin(l.swayPhase) * l.swayAmp;
+
+          if (l.y < -120) {
+            lanterns.splice(lIdx, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.scale(l.scale, l.scale);
+
+          var glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 46);
+          glow.addColorStop(0, 'rgba(243, 213, 141, 0.62)');
+          glow.addColorStop(0.5, 'rgba(255, 159, 67, 0.22)');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, 46, 0, Math.PI * 2);
+          ctx.fill();
+
+          var bodyGrad = ctx.createLinearGradient(0, -18, 0, 16);
+          bodyGrad.addColorStop(0, '#f3d58d');
+          bodyGrad.addColorStop(0.55, '#ff9f43');
+          bodyGrad.addColorStop(1, '#fdf5e6');
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.moveTo(-12, -16);
+          ctx.quadraticCurveTo(0, -24, 12, -16);
+          ctx.lineTo(9, 14);
+          ctx.lineTo(-9, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#fdf5e6';
+          ctx.beginPath();
+          ctx.arc(0, 10, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (l.wish) {
+            ctx.font = 'italic 13px "Playfair Display", serif';
+            ctx.fillStyle = 'rgba(253, 245, 230, 0.9)';
+            ctx.textAlign = 'center';
+            ctx.fillText(l.wish, 0, 34);
+          }
+
+          ctx.restore();
+        }
+
+        // 5. Cursor Trail Particles
+        for (var tIdx = trailParticles.length - 1; tIdx >= 0; tIdx--) {
+          var tp = trailParticles[tIdx];
+          tp.x += tp.vx;
+          tp.y += tp.vy;
+          tp.alpha -= tp.decay;
+          if (tp.alpha <= 0) {
+            trailParticles.splice(tIdx, 1);
+            continue;
+          }
+          if (tp.isHeart) {
+            drawMiniHeart(tp.x, tp.y, tp.size, tp.color, tp.alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = tp.alpha;
+            ctx.fillStyle = tp.color;
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, tp.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // 6. Fireworks & Sparkle Bursts
+        for (var fIdx = fireworkParticles.length - 1; fIdx >= 0; fIdx--) {
+          var fp = fireworkParticles[fIdx];
+          fp.x += fp.vx;
+          fp.y += fp.vy;
+          fp.vy += fp.gravity;
+          fp.vx *= 0.985;
+          fp.alpha -= fp.decay;
+          if (fp.alpha <= 0) {
+            fireworkParticles.splice(fIdx, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = fp.alpha;
+          ctx.fillStyle = fp.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = fp.color;
+          ctx.beginPath();
+          ctx.arc(fp.x, fp.y, fp.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      /* =========================================
+         2. ROCK-SOLID OPENING ENVELOPE LOGIC
+      ========================================= */
+      var envelopeCurtain = byId('envelope-curtain');
+      var envelopeTrigger = byId('envelope-trigger');
+      var envelopeOpened = false;
+
+      function openRoyalEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        try {
+          if (envelopeTrigger) envelopeTrigger.classList.add('is-opening');
+        } catch (e) {}
+
+        try {
+          burstGoldenRose(width / 2, height / 2, 72);
+        } catch (e) {}
+
+        setTimeout(function () {
+          try {
+            if (envelopeCurtain) envelopeCurtain.classList.add('opened-hidden');
+            document.body.classList.remove('envelope-locked');
+            document.body.classList.add('site-revealed');
+          } catch (e) {}
+
+          setTimeout(function () {
+            try {
+              if (envelopeCurtain && envelopeCurtain.parentNode) {
+                envelopeCurtain.parentNode.removeChild(envelopeCurtain);
+              }
+            } catch (e) {}
+          }, 900);
+        }, 720);
+      }
+
+      if (envelopeCurtain) {
+        envelopeCurtain.addEventListener('click', openRoyalEnvelope);
+      }
+      if (envelopeTrigger) {
+        envelopeTrigger.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openRoyalEnvelope();
+          }
+        });
+      }
+
+      /* =========================================
+         3. SCROLL REVEAL & LOVE LETTER ANIMATION
+      ========================================= */
+      var letterAnimated = false;
+      function animateLetterLines() {
+        var lines = document.querySelectorAll('#letter-body .letter-line');
+        lines.forEach(function (line, idx) {
+          line.classList.remove('visible');
+          setTimeout(function () {
+            line.classList.add('visible');
+          }, 180 + idx * 360);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var scrollObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                if (entry.target.contains(byId('letter-body')) && !letterAnimated) {
+                  letterAnimated = true;
+                  animateLetterLines();
+                }
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+          scrollObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+          el.classList.add('in-view');
+        });
+        animateLetterLines();
+      }
+
+      var replayLetterBtn = byId('replay-letter-btn');
+      if (replayLetterBtn) {
+        replayLetterBtn.addEventListener('click', animateLetterLines);
+      }
+
+      /* =========================================
+         4. 3D FLIP CARDS (SAAT PHERAS)
+      ========================================= */
+      document.querySelectorAll('.flip-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          card.classList.toggle('is-flipped');
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+
+      /* =========================================
+         5. WISH LANTERNS & CELEBRATE US FINALE
+      ========================================= */
+      var wishInput = byId('wish-input');
+      var lanternStatus = byId('lantern-status');
+      var finaleBanner = byId('finale-banner');
+      var releaseLanternBtn = byId('release-lantern-btn');
+      var celebrateUsBtn = byId('celebrate-us-btn');
+      var heroLanternBtn = byId('hero-lantern-btn');
+      var heroCelebrateBtn = byId('hero-celebrate-btn');
+
+      function handleReleaseLantern() {
+        var text = wishInput ? wishInput.value.trim() : '';
+        var wish = text || 'Forever Tarun & Aarti';
+        releaseSkyLantern(wish);
+        if (wishInput) wishInput.value = '';
+        if (lanternStatus) {
+          lanternStatus.textContent = 'Your wish lantern is rising into the starry sky...';
+        }
+      }
+
+      function handleCelebrate() {
+        triggerGrandFireworks();
+        if (lanternStatus) {
+          lanternStatus.textContent =
+            'Celebrating Tarun & Aarti — Two Souls, Seven Vows, One Forever!';
+        }
+        if (finaleBanner) {
+          finaleBanner.classList.add('show');
+        }
+      }
+
+      if (releaseLanternBtn) releaseLanternBtn.addEventListener('click', handleReleaseLantern);
+      if (celebrateUsBtn) celebrateUsBtn.addEventListener('click', handleCelebrate);
+      if (heroLanternBtn) {
+        heroLanternBtn.addEventListener('click', function () {
+          releaseSkyLantern('Forever Tarun & Aarti');
+        });
+      }
+      if (heroCelebrateBtn) heroCelebrateBtn.addEventListener('click', handleCelebrate);
+
+      /* =========================================
+         6. INITIALIZE ON WINDOW LOAD
+      ========================================= */
+      window.addEventListener('load', function () {
+        initCanvasScene();
+        animateCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
